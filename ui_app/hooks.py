@@ -34,8 +34,10 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/ui_app/css/ui_app.css"
-# app_include_js = "/assets/ui_app/js/ui_app.js"
+# app_include_js loads only on logged-in desk pages (not the login page),
+# referenced by bare bundle name so `bench build` compiles it and hashes
+# the output filename automatically.
+app_include_js = "desk_page.bundle.js"
 
 # include js, css files in header of web template
 # login_page.bundle.css is a 3-line anti-flash guard only (#page-login
