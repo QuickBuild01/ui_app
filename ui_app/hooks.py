@@ -38,8 +38,18 @@ app_license = "mit"
 # app_include_js = "/assets/ui_app/js/ui_app.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/ui_app/css/ui_app.css"
-# web_include_js = "/assets/ui_app/js/ui_app.js"
+# login_noflash.bundle.css is a 3-line anti-flash guard only (#page-login
+# opacity hide/reveal) — it has to be a real stylesheet so the browser
+# treats it as render-blocking in <head>; a <style> injected by JS at the
+# bottom of <body> can't prevent a paint that already happened. All real
+# design/theme rules stay in login_theme.bundle.js.
+# These are referenced by bare bundle name (not a literal /assets/ path),
+# which is what tells `bench build` to compile them and gives each build
+# a fresh content hash in the output filename automatically — no manual
+# ?v= cache-busting needed, ever. Run `bench build --app ui_app` after
+# editing either file for the change to take effect.
+web_include_css = "login_noflash.bundle.css"
+web_include_js = "login_theme.bundle.js"
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "ui_app/public/scss/website"
@@ -119,6 +129,16 @@ app_license = "mit"
 
 # before_app_uninstall = "ui_app.utils.before_app_uninstall"
 # after_app_uninstall = "ui_app.utils.after_app_uninstall"
+
+# Migration
+# ------------------
+# Runs on every `bench migrate` (not a one-time patch). Sets the Rexora
+# brand mark as both the site favicon and the login/navbar app logo via
+# Website Settings.
+after_migrate = [
+	"ui_app.setup.favicon_update.execute",
+	"ui_app.setup.logo_update.execute",
+]
 
 # Build
 # ------------------
@@ -278,4 +298,3 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-
