@@ -1,9 +1,9 @@
 /* Rexora login — anti-flash guard ONLY.
    All real design (colors, layout, icons, animations) lives in
-   login_theme.js, not here. This file exists purely because it must be
+   login_page.bundle.js, not here. This file exists purely because it must be
    a <link rel="stylesheet"> (render-blocking) in <head> to hide the page
    before first paint — something a bottom-of-body <script> cannot do.
-   login_theme.js adds the .rx-ready class once it has finished building
+   login_page.bundle.js adds the .rx-ready class once it has finished building
    the themed layout. */
 #page-login:not(.rx-ready) {
 	opacity: 0;

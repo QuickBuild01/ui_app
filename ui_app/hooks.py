@@ -38,18 +38,18 @@ app_license = "mit"
 # app_include_js = "/assets/ui_app/js/ui_app.js"
 
 # include js, css files in header of web template
-# login_noflash.bundle.css is a 3-line anti-flash guard only (#page-login
+# login_page.bundle.css is a 3-line anti-flash guard only (#page-login
 # opacity hide/reveal) — it has to be a real stylesheet so the browser
 # treats it as render-blocking in <head>; a <style> injected by JS at the
 # bottom of <body> can't prevent a paint that already happened. All real
-# design/theme rules stay in login_theme.bundle.js.
+# design/theme rules stay in login_page.bundle.js.
 # These are referenced by bare bundle name (not a literal /assets/ path),
 # which is what tells `bench build` to compile them and gives each build
 # a fresh content hash in the output filename automatically — no manual
 # ?v= cache-busting needed, ever. Run `bench build --app ui_app` after
 # editing either file for the change to take effect.
-web_include_css = "login_noflash.bundle.css"
-web_include_js = "login_theme.bundle.js"
+web_include_css = "login_page.bundle.css"
+web_include_js = "login_page.bundle.js"
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "ui_app/public/scss/website"

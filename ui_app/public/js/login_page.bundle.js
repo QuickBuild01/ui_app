@@ -39,7 +39,7 @@
 		"html, body { height: 100%; overflow: hidden; margin: 0; }",
 
 		/* NOTE: the #page-login opacity hide/reveal rule (the anti-flash
-		   guard) now lives in login_noflash.css, loaded as a render-blocking
+		   guard) now lives in login_page.bundle.css, loaded as a render-blocking
 		   stylesheet in <head>. It has to be a real <link rel="stylesheet">
 		   to take effect before first paint — a <style> added by this
 		   script (which only runs at the bottom of <body>) cannot prevent
