@@ -92,7 +92,7 @@
 		"body.desktop-page .rx-desktop-hero::after { width: 260px; height: 260px; bottom: -100px; left: -80px; background: radial-gradient(circle at 70% 70%, rgba(79,140,255,.35), rgba(79,140,255,0) 70%); animation: rxd-drift-2 11s ease-in-out infinite; }",
 		"body.desktop-page .rx-desktop-grid-bg { position: absolute; inset: -44px; z-index: -1; opacity: .12; background-image: linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at 20% 20%, black 0%, transparent 70%); animation: rxd-grid-pan 14s linear infinite; }",
 		"body.desktop-page .rx-desktop-badge { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 6px 15px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(6px); margin-bottom: clamp(10px,2vh,20px); animation: rxd-fade-up .6s ease both; }",
-		"body.desktop-page .rx-desktop-hero h1 { font-size: clamp(46px, 5.2vw, 68px); line-height: 1.12; font-weight: 700; letter-spacing: -.01em; margin: 0 0 clamp(8px,1.5vh,14px); animation: rxd-fade-up .6s .05s ease both; }",
+		"body.desktop-page .rx-desktop-hero h1 { color: #fff; font-size: clamp(46px, 5.2vw, 68px); line-height: 1.12; font-weight: 700; letter-spacing: -.01em; margin: 0 0 clamp(8px,1.5vh,14px); animation: rxd-fade-up .6s .05s ease both; }",
 		"body.desktop-page .rx-desktop-hero h1 span { background: linear-gradient(90deg, #bfe0ff, #ffffff 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }",
 		"body.desktop-page .rx-desktop-hero p.rx-desktop-sub { font-size: 21px; line-height: 1.5; color: rgba(255,255,255,.85); max-width: 480px; margin: 0 0 clamp(16px,3vh,28px); animation: rxd-fade-up .6s .1s ease both; }",
 		"body.desktop-page .rx-desktop-meta { display: flex; gap: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.18); animation: rxd-fade-up .6s .15s ease both; }",
@@ -265,6 +265,40 @@
 		proto.setup_avatar = setup_avatar;
 	}
 
+	// Rexora's brand mark, swapped in for Frappe's default logo purely client-side.
+	// The navbar logo (#brand-logo) normally comes from Navbar Settings -> App Logo,
+	// falling back to frappe's own app_logo_url hook (frappe/desk/page/desktop/desktop.py);
+	// the "Framework" tile's icon comes from that same app_logo_url. Swapping both here
+	// keeps the customization entirely inside ui_app instead of editing frappe's hooks.py
+	// or any site data.
+	var REXORA_LOGO = "/assets/ui_app/images/rexora_mark.svg";
+
+	// #brand-logo isn't in the DOM yet at frappe.ready() time — the navbar renders
+	// slightly later — so a single attempt here silently no-ops. Poll briefly
+	// instead of wiring up a one-off event we'd have to guess the name of.
+	function applyBrandLogo(attemptsLeft) {
+		var $ = window.jQuery || window.$;
+		if (!$) return;
+		var $navLogo = $("#brand-logo");
+		if ($navLogo.length) {
+			if ($navLogo.attr("src") !== REXORA_LOGO) $navLogo.attr("src", REXORA_LOGO);
+			return;
+		}
+		if (attemptsLeft === undefined) attemptsLeft = 40;
+		if (attemptsLeft <= 0) return;
+		window.setTimeout(function () {
+			applyBrandLogo(attemptsLeft - 1);
+		}, 100);
+	}
+
+	function applyFrameworkTileLogo() {
+		var $ = window.jQuery || window.$;
+		if (!$) return;
+		$("img.app-icon[alt='Framework']").each(function () {
+			if ($(this).attr("src") !== REXORA_LOGO) $(this).attr("src", REXORA_LOGO);
+		});
+	}
+
 	function themeDesktopScreen() {
 		var $ = window.jQuery || window.$;
 		if (!$ || !document.body.classList.contains("desktop-page")) return;
@@ -280,12 +314,14 @@
 
 		$container.empty().append(built.shell);
 		addHeroSpotlight(built.hero);
+		applyFrameworkTileLogo();
 	}
 
 	injectStyle();
 
 	function run() {
 		injectCustomMarkup();
+		applyBrandLogo();
 		if (window.jQuery || window.$) {
 			(window.jQuery || window.$)(document).on("desktop_screen", themeDesktopScreen);
 		}

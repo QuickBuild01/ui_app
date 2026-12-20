@@ -62,7 +62,7 @@
 		"#page-login .rx-hero-grid { position: absolute; inset: -44px; z-index: -1; opacity: .12; background-image: linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at 20% 20%, black 0%, transparent 70%); animation: rx-grid-pan 14s linear infinite; }",
 		"#page-login .rx-hero-badge { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 5px 13px; border-radius: 999px; font-size: 15px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(6px); margin-bottom: clamp(8px,2vh,20px); animation: rx-fade-up .6s ease both; animation-play-state: paused; }",
 		"#page-login .rx-hero-badge svg { width: 14px; height: 14px; stroke: #bfe0ff; }",
-		"#page-login .rx-hero h1 { font-size: clamp(32px, 4.3vw, 50px); line-height: 1.12; font-weight: 700; letter-spacing: -.01em; margin: 0 0 clamp(6px,1.5vh,14px); max-width: 560px; animation: rx-fade-up .6s .05s ease both; animation-play-state: paused; }",
+		"#page-login .rx-hero h1 { color: #fff; font-size: clamp(32px, 4.3vw, 50px); line-height: 1.12; font-weight: 700; letter-spacing: -.01em; margin: 0 0 clamp(6px,1.5vh,14px); max-width: 560px; animation: rx-fade-up .6s .05s ease both; animation-play-state: paused; }",
 		"#page-login .rx-hero h1 span { background: linear-gradient(90deg, #bfe0ff, #ffffff 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }",
 		"#page-login .rx-hero p.rx-hero-sub { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.5; color: rgba(255,255,255,.85); max-width: 490px; margin: 0 0 clamp(10px,2.2vh,24px); animation: rx-fade-up .6s .1s ease both; animation-play-state: paused; }",
 		"#page-login .rx-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(6px,1.2vh,12px); max-width: 460px; margin-bottom: clamp(12px,2.5vh,26px); animation: rx-fade-up .6s .15s ease both; animation-play-state: paused; }",
@@ -78,8 +78,30 @@
 
 		/* Right form panel */
 		"#page-login .rx-form-panel { flex: 1 1 52%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 100%; padding: clamp(14px,4vh,40px) clamp(16px,3vw,32px); background: radial-gradient(640px circle at 88% -8%, rgba(41,112,240,.07) 0%, transparent 60%), radial-gradient(520px circle at -8% 108%, rgba(41,112,240,.06) 0%, transparent 55%), #ffffff; position: relative; overflow-y: auto; }",
-		"#page-login section.for-login, #page-login section.for-signup, #page-login section.for-forgot, #page-login section.for-login-with-email-link { width: 100%; display: flex; justify-content: center; align-items: center; }",
-		"#page-login .login-content.page-card { position: relative; width: 100%; max-width: 400px; max-height: 100%; box-sizing: border-box; background: #fff; border-radius: var(--rx-radius-lg); box-shadow: var(--rx-shadow); border: 1px solid var(--rx-border); padding: clamp(18px,4vh,32px) clamp(18px,3vw,32px); animation: rx-card-in .55s cubic-bezier(.16,1,.3,1) both, rx-glow-pulse 3.5s .55s ease-in-out infinite; animation-play-state: paused, running; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; will-change: transform; transform-style: preserve-3d; }",
+		/* frappe's own login.bundle.scss already sets `.for-signup, .for-forgot,
+		 * .for-login-with-email-link, .for-email-login { display: none; }` by
+		 * default — only login.js's reset_sections()/toggle(true) reveals one of
+		 * them, on demand. Our own rule here used to list all four sections with
+		 * `display: flex`, which (being more specific: #page-login + section +
+		 * class vs. frappe's plain class selector) WON over frappe's `display:
+		 * none` and undid it, so every non-default section rendered visible the
+		 * instant this stylesheet applied — before login.js got a chance to hide
+		 * them again — reading as a flash of the signup/forgot card. Scoping the
+		 * flex layout to `.for-login` only (the one section with no default
+		 * `display: none` to fight) leaves frappe's hiding intact; the outer
+		 * .rx-form-panel flex wrapper centers whichever section becomes visible
+		 * later same as it always did. */
+		"#page-login section.for-login { width: 100%; display: flex; justify-content: center; align-items: center; }",
+		"#page-login section.for-signup, #page-login section.for-forgot, #page-login section.for-login-with-email-link { width: 100%; }",
+		/* The entrance pop (rx-card-in) is scoped to the initial .for-login card only.
+		 * Every section (.for-login, .for-forgot, .for-signup, .for-login-with-email-link)
+		 * has its own separate .page-card sitting in the DOM the whole time, just
+		 * hidden/shown on navigation — so giving every one of them the same
+		 * opacity-0-to-1 entrance animation made switching to "Forgot password?"
+		 * replay that animation from scratch the first time it's revealed, reading
+		 * as a flash/flicker instead of a smooth instant swap. */
+		"#page-login .login-content.page-card { position: relative; width: 100%; max-width: 400px; max-height: 100%; box-sizing: border-box; background: #fff; border-radius: var(--rx-radius-lg); box-shadow: var(--rx-shadow); border: 1px solid var(--rx-border); padding: clamp(18px,4vh,32px) clamp(18px,3vw,32px); animation: rx-glow-pulse 3.5s .55s ease-in-out infinite; animation-play-state: paused; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; will-change: transform; transform-style: preserve-3d; }",
+		"#page-login section.for-login .login-content.page-card { animation: rx-card-in .55s cubic-bezier(.16,1,.3,1) both, rx-glow-pulse 3.5s .55s ease-in-out infinite; animation-play-state: paused, running; }",
 		"#page-login .login-content.page-card:hover, #page-login .login-content.page-card.rx-tilting { box-shadow: var(--rx-shadow), 0 0 44px 8px rgba(41,112,240,.3) !important; }",
 		"#page-login .page-card-head { align-items: flex-start; gap: 14px !important; }",
 		"#page-login .page-card-head .app-logo { width: 46px; height: 46px; border-radius: 12px; padding: 6px; background: var(--rx-blue-50); box-shadow: 0 0 0 1px var(--rx-border); animation: rx-logo-float 3.2s ease-in-out infinite; }",
@@ -143,7 +165,8 @@
 		/* Responsive */
 		"@media (max-width: 991px) { #page-login .rx-hero { display: none; } #page-login .rx-form-panel { flex: 1 1 100%; } }",
 		"#page-login.rx-ready .rx-hero-badge, #page-login.rx-ready .rx-hero h1, #page-login.rx-ready .rx-hero p.rx-hero-sub, #page-login.rx-ready .rx-feature-grid, #page-login.rx-ready .rx-hero-stats { animation-play-state: running; }",
-		"#page-login.rx-ready .login-content.page-card { animation-play-state: running, running; }",
+		"#page-login.rx-ready .login-content.page-card { animation-play-state: running; }",
+		"#page-login.rx-ready section.for-login .login-content.page-card { animation-play-state: running, running; }",
 
 		"@media (max-width: 575.98px) { #page-login .login-content.page-card { min-height: auto !important; height: auto !important; border-radius: 18px !important; border: 1px solid var(--rx-border) !important; padding: 28px 20px !important; } #page-login section.for-login, #page-login section.for-signup, #page-login section.for-forgot, #page-login section.for-login-with-email-link { padding: 16px 0; } #page-login .rx-form-panel { padding: 24px 16px; } }",
 	].join("\n");
