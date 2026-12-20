@@ -33,6 +33,11 @@
 
 		/* App dock / rail */
 		".dock { background: linear-gradient(180deg, var(--rx-blue-900), var(--rx-blue-700)); transition: background .3s ease; }",
+		/* .dock-logo's own light-grey divider (frappe's stock border, meant to be a
+		 * near-invisible hairline on the original white dock) reads as a stray line
+		 * once the dock itself is dark — recolor it to the same translucent-white
+		 * divider used under the sidebar header instead of just hiding it. */
+		".dock-logo { border-bottom-color: rgba(255,255,255,.14) !important; }",
 		".dock-item { color: rgba(255,255,255,.72) !important; transition: transform .18s ease, background .18s ease, color .18s ease; border-radius: var(--rx-radius-md); }",
 		".dock-item:hover { color: #fff !important; background: rgba(255,255,255,.1) !important; transform: translateY(-1px); }",
 		".dock-item.active, .dock-item[aria-current='page'] { background: rgba(255,255,255,.16) !important; color: #fff !important; }",
@@ -49,13 +54,18 @@
 		".standard-sidebar-item.active-sidebar .sidebar-item-icon svg { color: #fff !important; }",
 		".sidebar-item-icon svg { color: rgba(255,255,255,.75); }",
 
-		/* Navbar / page head */
-		".navbar, .shell-header { background: linear-gradient(135deg, var(--rx-blue-900), var(--rx-blue-700)) !important; border-bottom: 1px solid rgba(255,255,255,.12); }",
-		".navbar svg, .shell-header svg, .navbar .icon, .shell-header .icon { color: rgba(255,255,255,.85); }",
-		".navbar .navbar-home #brand-logo, .shell-header .navbar-home #brand-logo { filter: brightness(0) invert(1); }",
-		".navbar .search-bar, .shell-header .search-bar { background: rgba(255,255,255,.12) !important; border-color: rgba(255,255,255,.2) !important; }",
-		".navbar .search-bar input, .shell-header .search-bar input, .navbar .search-bar ::placeholder, .shell-header .search-bar ::placeholder { color: rgba(255,255,255,.85) !important; }",
-		".navbar .desktop-keyboard-shortcut, .shell-header .desktop-keyboard-shortcut { color: rgba(255,255,255,.6); }",
+		/* Navbar / page head
+		 * This install has no horizontal navbar on regular desk pages at all — only
+		 * `/app/desktop` has one, and its real class is `.desktop-navbar`, not
+		 * `.navbar` (which matches nothing here) or `.shell-header` (that's actually
+		 * the small logo link inside the dock rail's `.dock-logo` — styling it as a
+		 * navbar previously left a stray border line under the dock's logo tile,
+		 * on top of never actually coloring the real top bar). */
+		".desktop-navbar { background: linear-gradient(135deg, var(--rx-blue-900), var(--rx-blue-700)) !important; border-bottom: 1px solid rgba(255,255,255,.12); }",
+		".desktop-navbar svg, .desktop-navbar .icon { color: rgba(255,255,255,.85); }",
+		".desktop-navbar .search-bar { background: rgba(255,255,255,.12) !important; border-color: rgba(255,255,255,.2) !important; }",
+		".desktop-navbar .search-bar input, .desktop-navbar .search-bar ::placeholder { color: rgba(255,255,255,.85) !important; }",
+		".desktop-navbar .search-widget-shortcut { color: rgba(255,255,255,.6); }",
 		".page-head { background: #fff; border-bottom: 1px solid var(--rx-border); }",
 		".page-title .title-text, .title-area h1 { color: var(--rx-ink); }",
 		"a { color: var(--rx-blue-600); }",
