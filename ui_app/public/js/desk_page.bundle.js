@@ -38,17 +38,24 @@
 		".dock-item.active, .dock-item[aria-current='page'] { background: rgba(255,255,255,.16) !important; color: #fff !important; }",
 
 		/* Sidebar */
-		".body-sidebar { background: #fff; border-right: 1px solid var(--rx-border); }",
-		".body-sidebar .sidebar-header { border-bottom: 1px solid var(--rx-border); }",
+		".body-sidebar { background: linear-gradient(180deg, var(--rx-blue-900), var(--rx-blue-700)) !important; border-right: 1px solid rgba(255,255,255,.1); }",
+		".body-sidebar .sidebar-header { border-bottom: 1px solid rgba(255,255,255,.14); }",
+		".body-sidebar .sidebar-item-label, .body-sidebar .item-anchor, .body-sidebar .sidebar-header, .body-sidebar .sidebar-header *, .body-sidebar h6, .body-sidebar .text-muted { color: rgba(255,255,255,.8) !important; }",
 		".standard-sidebar-item { border-radius: var(--rx-radius-md); transition: background .18s ease, color .18s ease; }",
-		".standard-sidebar-item:hover { background: var(--rx-blue-50) !important; }",
-		".standard-sidebar-item.active-sidebar { background: var(--rx-blue-100) !important; }",
-		".standard-sidebar-item.active-sidebar .item-anchor, .standard-sidebar-item.active-sidebar .sidebar-item-label { color: var(--rx-blue-700) !important; font-weight: 600; }",
-		".standard-sidebar-item.active-sidebar .sidebar-item-icon svg { color: var(--rx-blue-700) !important; }",
-		".sidebar-item-icon svg { color: var(--rx-blue-600); }",
+		".standard-sidebar-item:hover { background: rgba(255,255,255,.1) !important; }",
+		".standard-sidebar-item:hover .item-anchor, .standard-sidebar-item:hover .sidebar-item-label { color: #fff !important; }",
+		".standard-sidebar-item.active-sidebar { background: rgba(255,255,255,.16) !important; }",
+		".standard-sidebar-item.active-sidebar .item-anchor, .standard-sidebar-item.active-sidebar .sidebar-item-label { color: #fff !important; font-weight: 600; }",
+		".standard-sidebar-item.active-sidebar .sidebar-item-icon svg { color: #fff !important; }",
+		".sidebar-item-icon svg { color: rgba(255,255,255,.75); }",
 
 		/* Navbar / page head */
-		".navbar, .shell-header { background: #fff !important; border-bottom: 1px solid var(--rx-border); }",
+		".navbar, .shell-header { background: linear-gradient(135deg, var(--rx-blue-900), var(--rx-blue-700)) !important; border-bottom: 1px solid rgba(255,255,255,.12); }",
+		".navbar svg, .shell-header svg, .navbar .icon, .shell-header .icon { color: rgba(255,255,255,.85); }",
+		".navbar .navbar-home #brand-logo, .shell-header .navbar-home #brand-logo { filter: brightness(0) invert(1); }",
+		".navbar .search-bar, .shell-header .search-bar { background: rgba(255,255,255,.12) !important; border-color: rgba(255,255,255,.2) !important; }",
+		".navbar .search-bar input, .shell-header .search-bar input, .navbar .search-bar ::placeholder, .shell-header .search-bar ::placeholder { color: rgba(255,255,255,.85) !important; }",
+		".navbar .desktop-keyboard-shortcut, .shell-header .desktop-keyboard-shortcut { color: rgba(255,255,255,.6); }",
 		".page-head { background: #fff; border-bottom: 1px solid var(--rx-border); }",
 		".page-title .title-text, .title-area h1 { color: var(--rx-ink); }",
 		"a { color: var(--rx-blue-600); }",
@@ -64,8 +71,10 @@
 		".widget, .dashboard-card, .form-dashboard-section .form-dashboard-section-body { border-radius: var(--rx-radius-lg); border: 1px solid var(--rx-border); transition: box-shadow .2s ease, transform .2s ease; }",
 		".widget:hover { box-shadow: var(--rx-shadow); }",
 
-		/* Form controls */
-		".form-control:focus, .frappe-control input:focus, .frappe-control textarea:focus, .frappe-control select:focus { border-color: var(--rx-blue-500) !important; box-shadow: 0 0 0 3px var(--rx-blue-100) !important; }",
+		/* Form controls — same soft, rounded look as the login screen's fields */
+		".form-control, .frappe-control input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='color']), .frappe-control textarea, .frappe-control select { background: var(--rx-blue-50) !important; border: 1.5px solid var(--rx-border) !important; border-radius: var(--rx-radius-md) !important; transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }",
+		".form-control::placeholder, .frappe-control input::placeholder, .frappe-control textarea::placeholder { color: #9aa7b7 !important; }",
+		".form-control:focus, .frappe-control input:focus, .frappe-control textarea:focus, .frappe-control select:focus { background: #fff !important; border-color: var(--rx-blue-500) !important; box-shadow: 0 0 0 3px var(--rx-blue-100) !important; }",
 
 		/* Indicators */
 		".indicator-pill.blue, .indicator.blue { background: var(--rx-blue-100) !important; color: var(--rx-blue-700) !important; }",
@@ -91,8 +100,7 @@
 		"body.desktop-page .rx-desktop-meta .rx-meta-item span { font-size: 14px; color: rgba(255,255,255,.7); }",
 		"body.desktop-page .rx-desktop-apps { flex: 1 1 50%; max-width: 50%; min-width: 0; background: linear-gradient(180deg, var(--rx-blue-50), transparent 260px); overflow-y: auto; }",
 		"body.desktop-page .rx-desktop-apps .icons-container { margin-top: 0; padding-top: clamp(24px,5vh,44px) !important; }",
-		"body.desktop-page .rx-desktop-apps-header { display: flex; align-items: baseline; justify-content: space-between; padding: 0 20px; margin-bottom: 18px; animation: rxd-fade-up .5s ease both; }",
-		"body.desktop-page .rx-desktop-apps-label { font-size: 25px; font-weight: 700; letter-spacing: -.01em; color: var(--rx-ink); }",
+		"body.desktop-page .rx-desktop-apps-header { display: flex; align-items: baseline; justify-content: flex-end; padding: 0 20px; margin-bottom: 18px; animation: rxd-fade-up .5s ease both; }",
 		"body.desktop-page .rx-desktop-apps-count { font-size: 14px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--rx-blue-600); background: var(--rx-blue-100); padding: 5px 13px; border-radius: 999px; }",
 		"body.desktop-page .rx-desktop-apps .icons { gap: 18px !important; }",
 		"body.desktop-page .rx-desktop-apps .desktop-icon { border-radius: var(--rx-radius-lg) !important; background: #fff; border: 1px solid var(--rx-border) !important; box-shadow: 0 2px 6px -3px rgba(10,51,132,.1); transition: transform .2s cubic-bezier(.2,.9,.3,1.2), box-shadow .2s ease, border-color .2s ease; animation: rxd-fade-up .5s ease both; }",
@@ -168,7 +176,6 @@
 		apps.className = "rx-desktop-apps";
 		apps.innerHTML =
 			'<div class="rx-desktop-apps-header">' +
-			'<span class="rx-desktop-apps-label">Your Modules</span>' +
 			'<span class="rx-desktop-apps-count">' + appCount + " Module" + (appCount === 1 ? "" : "s") + "</span>" +
 			"</div>";
 		apps.appendChild($container[0]);
