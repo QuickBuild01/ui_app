@@ -14,20 +14,20 @@
 
 	var CSS = [
 		"#page-login {",
-		"  --rx-blue-900: #05215c;",
-		"  --rx-blue-800: #0a3384;",
-		"  --rx-blue-700: #0f4bb5;",
-		"  --rx-blue-600: #1559d6;",
-		"  --rx-blue-500: #2970f0;",
+		"  --rx-blue-900: #060b1f;",
+		"  --rx-blue-800: #0a1840;",
+		"  --rx-blue-700: #122a6e;",
+		"  --rx-blue-600: #1d4fd1;",
+		"  --rx-blue-500: #2e64ef;",
 		"  --rx-blue-400: #4f8cff;",
-		"  --rx-blue-100: #e8f0ff;",
-		"  --rx-blue-50: #f4f8ff;",
-		"  --rx-ink: #0f1b33;",
-		"  --rx-muted: #64748b;",
-		"  --rx-border: #e4ebf7;",
+		"  --rx-blue-100: #e7edff;",
+		"  --rx-blue-50: #f5f7fc;",
+		"  --rx-ink: #0b1430;",
+		"  --rx-muted: #5c6584;",
+		"  --rx-border: #e1e6f3;",
 		"  --rx-radius-lg: 22px;",
 		"  --rx-radius-md: 14px;",
-		"  --rx-shadow: 0 30px 60px -20px rgba(10,51,132,.28), 0 10px 25px -10px rgba(10,51,132,.15);",
+		"  --rx-shadow: 0 30px 60px -20px rgba(10,24,64,.3), 0 10px 25px -10px rgba(10,24,64,.16);",
 		"  height: 100vh;",
 		"  overflow: hidden;",
 		"  background: var(--rx-blue-50);",
@@ -77,7 +77,7 @@
 		"#page-login .rx-hero-stats .rx-stat span { font-size: 14px; color: rgba(255,255,255,.7); }",
 
 		/* Right form panel */
-		"#page-login .rx-form-panel { flex: 1 1 52%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 100%; padding: clamp(14px,4vh,40px) clamp(16px,3vw,32px); background: radial-gradient(640px circle at 88% -8%, rgba(41,112,240,.07) 0%, transparent 60%), radial-gradient(520px circle at -8% 108%, rgba(41,112,240,.06) 0%, transparent 55%), #ffffff; position: relative; overflow-y: auto; }",
+		"#page-login .rx-form-panel { flex: 1 1 52%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 100%; padding: clamp(14px,4vh,40px) clamp(16px,3vw,32px); background: radial-gradient(640px circle at 88% -8%, rgba(46,100,239,.07) 0%, transparent 60%), radial-gradient(520px circle at -8% 108%, rgba(46,100,239,.06) 0%, transparent 55%), #ffffff; position: relative; overflow-y: auto; }",
 		/* frappe's own login.bundle.scss already sets `.for-signup, .for-forgot,
 		 * .for-login-with-email-link, .for-email-login { display: none; }` by
 		 * default — only login.js's reset_sections()/toggle(true) reveals one of
@@ -102,7 +102,7 @@
 		 * as a flash/flicker instead of a smooth instant swap. */
 		"#page-login .login-content.page-card { position: relative; width: 100%; max-width: 400px; max-height: 100%; box-sizing: border-box; background: #fff; border-radius: var(--rx-radius-lg); box-shadow: var(--rx-shadow); border: 1px solid var(--rx-border); padding: clamp(18px,4vh,32px) clamp(18px,3vw,32px); animation: rx-glow-pulse 3.5s .55s ease-in-out infinite; animation-play-state: paused; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; will-change: transform; transform-style: preserve-3d; }",
 		"#page-login section.for-login .login-content.page-card { animation: rx-card-in .55s cubic-bezier(.16,1,.3,1) both, rx-glow-pulse 3.5s .55s ease-in-out infinite; animation-play-state: paused, running; }",
-		"#page-login .login-content.page-card:hover, #page-login .login-content.page-card.rx-tilting { box-shadow: var(--rx-shadow), 0 0 44px 8px rgba(41,112,240,.3) !important; }",
+		"#page-login .login-content.page-card:hover, #page-login .login-content.page-card.rx-tilting { box-shadow: var(--rx-shadow), 0 0 44px 8px rgba(46,100,239,.3) !important; }",
 		"#page-login .page-card-head { align-items: flex-start; gap: 14px !important; }",
 		"#page-login .page-card-head .app-logo { width: 46px; height: 46px; border-radius: 12px; padding: 6px; background: var(--rx-blue-50); box-shadow: 0 0 0 1px var(--rx-border); animation: rx-logo-float 3.2s ease-in-out infinite; }",
 		"#page-login .page-card-head-text h4 { font-size: 23px !important; font-weight: 700 !important; color: var(--rx-ink) !important; letter-spacing: -.01em; }",
@@ -127,11 +127,11 @@
 
 		/* Buttons */
 		"#page-login .es-button { border-radius: var(--rx-radius-md) !important; height: 46px; font-weight: 600 !important; font-size: 14.5px !important; transition: transform .15s ease, box-shadow .2s ease, filter .2s ease; }",
-		"#page-login .es-button[data-variant='solid'] { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--rx-blue-600), var(--rx-blue-500)) !important; border: none !important; box-shadow: 0 10px 22px -8px rgba(21,89,214,.55); }",
+		"#page-login .es-button[data-variant='solid'] { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--rx-blue-800), var(--rx-blue-500)) !important; border: none !important; box-shadow: 0 10px 22px -8px rgba(29,79,209,.55); }",
 		"#page-login .es-button[data-variant='solid']::after { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-20deg); transition: left .6s ease; }",
 		"#page-login .es-button[data-variant='solid']:hover::after { left: 130%; }",
 		"#page-login .rx-ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,.55); transform: scale(0); opacity: .6; pointer-events: none; animation: rx-ripple-anim .6s ease-out forwards; }",
-		"#page-login .es-button[data-variant='solid']:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 14px 28px -8px rgba(21,89,214,.6); }",
+		"#page-login .es-button[data-variant='solid']:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 14px 28px -8px rgba(29,79,209,.6); }",
 		"#page-login .es-button[data-variant='solid']:active { transform: translateY(0); }",
 		"#page-login .es-button:not([data-variant='solid']) { background: #fff !important; border: 1.5px solid var(--rx-border) !important; color: var(--rx-ink) !important; }",
 		"#page-login .es-button:not([data-variant='solid']):hover { border-color: var(--rx-blue-400) !important; color: var(--rx-blue-600) !important; background: var(--rx-blue-50) !important; }",
@@ -158,7 +158,7 @@
 		"@keyframes rx-drift-1 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-18px, 14px); } }",
 		"@keyframes rx-drift-2 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(16px, -12px); } }",
 		"@keyframes rx-grid-pan { from { background-position: 0 0, 0 0; } to { background-position: 44px 44px, 44px 44px; } }",
-		"@keyframes rx-glow-pulse { 0%, 100% { box-shadow: var(--rx-shadow), 0 0 0 0 rgba(41,112,240,0); } 50% { box-shadow: var(--rx-shadow), 0 0 30px 2px rgba(41,112,240,.18); } }",
+		"@keyframes rx-glow-pulse { 0%, 100% { box-shadow: var(--rx-shadow), 0 0 0 0 rgba(46,100,239,0); } 50% { box-shadow: var(--rx-shadow), 0 0 30px 2px rgba(46,100,239,.18); } }",
 		"@keyframes rx-logo-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }",
 		"@keyframes rx-ripple-anim { to { transform: scale(2.6); opacity: 0; } }",
 

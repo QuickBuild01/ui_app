@@ -10,19 +10,19 @@
 
 	var CSS = [
 		":root {",
-		"  --rx-blue-900: #05215c;",
-		"  --rx-blue-800: #0a3384;",
-		"  --rx-blue-700: #0f4bb5;",
-		"  --rx-blue-600: #1559d6;",
-		"  --rx-blue-500: #2970f0;",
+		"  --rx-blue-900: #060b1f;",
+		"  --rx-blue-800: #0a1840;",
+		"  --rx-blue-700: #122a6e;",
+		"  --rx-blue-600: #1d4fd1;",
+		"  --rx-blue-500: #2e64ef;",
 		"  --rx-blue-400: #4f8cff;",
-		"  --rx-blue-100: #e8f0ff;",
-		"  --rx-blue-50: #f4f8ff;",
-		"  --rx-ink: #192734;",
-		"  --rx-border: #e4ebf7;",
+		"  --rx-blue-100: #e7edff;",
+		"  --rx-blue-50: #f5f7fc;",
+		"  --rx-ink: #0b1430;",
+		"  --rx-border: #e1e6f3;",
 		"  --rx-radius-lg: 18px;",
 		"  --rx-radius-md: 10px;",
-		"  --rx-shadow: 0 16px 36px -14px rgba(10,51,132,.22), 0 6px 14px -6px rgba(10,51,132,.12);",
+		"  --rx-shadow: 0 16px 36px -14px rgba(10,24,64,.26), 0 6px 14px -6px rgba(10,24,64,.14);",
 		"}",
 
 		/* Scrollbars */
@@ -72,8 +72,8 @@
 		"a:hover { color: var(--rx-blue-700); }",
 
 		/* Buttons */
-		".btn-primary, .es-button[data-variant='solid'] { background: linear-gradient(135deg, var(--rx-blue-600), var(--rx-blue-500)) !important; border: none !important; box-shadow: 0 8px 18px -8px rgba(21,89,214,.5); transition: transform .15s ease, box-shadow .2s ease, filter .2s ease; }",
-		".btn-primary:hover, .es-button[data-variant='solid']:hover { filter: brightness(1.05); transform: translateY(-1px); box-shadow: 0 10px 22px -8px rgba(21,89,214,.6); }",
+		".btn-primary, .es-button[data-variant='solid'] { background: linear-gradient(135deg, var(--rx-blue-800), var(--rx-blue-500)) !important; border: none !important; box-shadow: 0 8px 18px -8px rgba(29,79,209,.5); transition: transform .15s ease, box-shadow .2s ease, filter .2s ease; }",
+		".btn-primary:hover, .es-button[data-variant='solid']:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 10px 22px -8px rgba(29,79,209,.6); }",
 		".btn-default, .es-button:not([data-variant='solid']) { border: 1.5px solid var(--rx-border) !important; transition: border-color .2s ease, color .2s ease, background .2s ease; }",
 		".btn-default:hover, .es-button:not([data-variant='solid']):hover { border-color: var(--rx-blue-400) !important; color: var(--rx-blue-600) !important; background: var(--rx-blue-50) !important; }",
 
@@ -113,7 +113,7 @@
 		"body.desktop-page .rx-desktop-apps-header { display: flex; align-items: baseline; justify-content: flex-end; padding: 0 20px; margin-bottom: 18px; animation: rxd-fade-up .5s ease both; }",
 		"body.desktop-page .rx-desktop-apps-count { font-size: 14px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--rx-blue-600); background: var(--rx-blue-100); padding: 5px 13px; border-radius: 999px; }",
 		"body.desktop-page .rx-desktop-apps .icons { gap: 18px !important; }",
-		"body.desktop-page .rx-desktop-apps .desktop-icon { border-radius: var(--rx-radius-lg) !important; background: #fff; border: 1px solid var(--rx-border) !important; box-shadow: 0 2px 6px -3px rgba(10,51,132,.1); transition: transform .2s cubic-bezier(.2,.9,.3,1.2), box-shadow .2s ease, border-color .2s ease; animation: rxd-fade-up .5s ease both; }",
+		"body.desktop-page .rx-desktop-apps .desktop-icon { border-radius: var(--rx-radius-lg) !important; background: #fff; border: 1px solid var(--rx-border) !important; box-shadow: 0 2px 6px -3px rgba(10,24,64,.1); transition: transform .2s cubic-bezier(.2,.9,.3,1.2), box-shadow .2s ease, border-color .2s ease; animation: rxd-fade-up .5s ease both; }",
 		"body.desktop-page .rx-desktop-apps .desktop-icon:hover { transform: translateY(-4px); box-shadow: var(--rx-shadow); border-color: var(--rx-blue-100) !important; z-index: 1; }",
 		"body.desktop-page .rx-desktop-apps .icon-container:has(.icon) { background: var(--rx-blue-50); transition: background .2s ease; }",
 		"body.desktop-page .rx-desktop-apps .icon-container svg { color: var(--rx-blue-600); transition: color .2s ease; }",
