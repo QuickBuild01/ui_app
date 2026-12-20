@@ -273,30 +273,34 @@
 	// or any site data.
 	var REXORA_LOGO = "/assets/ui_app/images/rexora_mark.svg";
 
-	// #brand-logo isn't in the DOM yet at frappe.ready() time — the navbar renders
-	// slightly later — so a single attempt here silently no-ops. Poll briefly
-	// instead of wiring up a one-off event we'd have to guess the name of.
-	function applyBrandLogo(attemptsLeft) {
+	// Every one of these three spots gets rebuilt by frappe on navigation —
+	// #brand-logo and the dock's .header-logo are re-rendered on essentially every
+	// route change (some async), and the desktop screen's app tile is torn down
+	// and rebuilt each time /app/desktop is (re)entered. A one-shot swap (even a
+	// polling one) only survives until the next rebuild, which is exactly what
+	// was happening: fixed once, then reverted to the stock cube the moment the
+	// user navigated away and back. A single persistent MutationObserver re-swaps
+	// all three on every DOM change instead of chasing each rebuild path.
+	function applyAllLogos() {
 		var $ = window.jQuery || window.$;
 		if (!$) return;
-		var $navLogo = $("#brand-logo");
-		if ($navLogo.length) {
-			if ($navLogo.attr("src") !== REXORA_LOGO) $navLogo.attr("src", REXORA_LOGO);
-			return;
-		}
-		if (attemptsLeft === undefined) attemptsLeft = 40;
-		if (attemptsLeft <= 0) return;
-		window.setTimeout(function () {
-			applyBrandLogo(attemptsLeft - 1);
-		}, 100);
+		$("#brand-logo, .dock-logo .header-logo img, img.app-icon[alt='Framework']").each(function () {
+			if (this.getAttribute("src") !== REXORA_LOGO) this.setAttribute("src", REXORA_LOGO);
+		});
 	}
 
-	function applyFrameworkTileLogo() {
-		var $ = window.jQuery || window.$;
-		if (!$) return;
-		$("img.app-icon[alt='Framework']").each(function () {
-			if ($(this).attr("src") !== REXORA_LOGO) $(this).attr("src", REXORA_LOGO);
+	function watchAllLogos() {
+		applyAllLogos();
+		var scheduled = false;
+		var observer = new MutationObserver(function () {
+			if (scheduled) return;
+			scheduled = true;
+			window.requestAnimationFrame(function () {
+				scheduled = false;
+				applyAllLogos();
+			});
 		});
+		observer.observe(document.body, { childList: true, subtree: true });
 	}
 
 	function themeDesktopScreen() {
@@ -314,14 +318,14 @@
 
 		$container.empty().append(built.shell);
 		addHeroSpotlight(built.hero);
-		applyFrameworkTileLogo();
+		applyAllLogos();
 	}
 
 	injectStyle();
 
 	function run() {
 		injectCustomMarkup();
-		applyBrandLogo();
+		watchAllLogos();
 		if (window.jQuery || window.$) {
 			(window.jQuery || window.$)(document).on("desktop_screen", themeDesktopScreen);
 		}
